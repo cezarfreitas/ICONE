@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import axios from 'axios'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -51,21 +52,38 @@ export default function OpportunityCard({ opportunity }) {
     setIsSubmitting(true)
     
     try {
-      // Lógica para matricula efetivada
-      console.log('Matrícula efetivada para oportunidade:', opportunity.id)
-      console.log('ID Escolar:', idEscolar)
+      const apiToken = process.env.NEXT_PUBLIC_SPRINTHUB_API_TOKEN
+      const instance = process.env.NEXT_PUBLIC_SPRINTHUB_INSTANCE
+      const apiUrl = process.env.NEXT_PUBLIC_SPRINTHUB_API_URL || 'https://sprinthub-api-master.sprinthub.app'
       
-      // Aqui você pode adicionar a lógica para chamar API, etc
-      // await axios.post('...', { opportunityId: opportunity.id, idEscolar })
+      // Fazer requisição PUT para atualizar a oportunidade
+      const response = await axios.put(
+        `${apiUrl}/crmopportunity/${opportunity.id}?i=${instance}&apitoken=${apiToken}`,
+        {
+          status: 'gain',
+          fields: {
+            'ID Escolar': idEscolar.trim()
+          }
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        }
+      )
       
       // Fechar modal e limpar
       setIsModalOpen(false)
       setIdEscolar('')
       
       alert('Matrícula efetivada com sucesso!')
+      
+      // Recarregar a página para atualizar a lista
+      window.location.reload()
     } catch (error) {
       console.error('Erro ao efetivar matrícula:', error)
-      alert('Erro ao efetivar matrícula')
+      const errorMessage = error.response?.data?.message || error.message || 'Erro ao efetivar matrícula'
+      alert(`Erro ao efetivar matrícula: ${errorMessage}`)
     } finally {
       setIsSubmitting(false)
     }
