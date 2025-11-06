@@ -1,0 +1,24 @@
+# Configuração Easypanel
+# Este arquivo pode ser usado como referência para configuração no painel
+
+services:
+  secretaria-crm:
+    image: secretaria-crm:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - NEXT_PUBLIC_SPRINTHUB_API_TOKEN=${NEXT_PUBLIC_SPRINTHUB_API_TOKEN}
+      - NEXT_PUBLIC_SPRINTHUB_INSTANCE=${NEXT_PUBLIC_SPRINTHUB_INSTANCE}
+      - NEXT_PUBLIC_SPRINTHUB_API_URL=${NEXT_PUBLIC_SPRINTHUB_API_URL}
+      - NEXT_PUBLIC_LOGIN_USERNAME=${NEXT_PUBLIC_LOGIN_USERNAME}
+      - NEXT_PUBLIC_LOGIN_PASSWORD=${NEXT_PUBLIC_LOGIN_PASSWORD}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+

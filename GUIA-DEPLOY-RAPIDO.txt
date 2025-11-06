@@ -1,0 +1,87 @@
+🚀 GUIA RÁPIDO DE DEPLOY NO EASYPANEL
+==========================================
+
+📦 Arquivo: easypanel-deploy.zip
+📏 Tamanho: ~0.04 MB
+📍 Local: C:\icone\secretaria\easypanel-deploy.zip
+
+==========================================
+PASSO 1: FAZER UPLOAD NO EASYPANEL
+==========================================
+
+1. Acesse seu Easypanel
+2. Crie um novo projeto (ou use existente)
+3. Escolha "Upload" ou conecte ao Git
+4. Faça upload do arquivo easypanel-deploy.zip
+5. O Easypanel extrairá automaticamente
+
+==========================================
+PASSO 2: CONFIGURAR VARIÁVEIS DE AMBIENTE
+==========================================
+
+⚠️ CRÍTICO: Configure ANTES do deploy!
+
+No Easypanel, vá em "Environment Variables" e adicione TODAS:
+
+NEXT_PUBLIC_SPRINTHUB_API_TOKEN=ba11d7d9-e9c2-412d-ab91-06090cdae5c7
+NEXT_PUBLIC_SPRINTHUB_INSTANCE=icone
+NEXT_PUBLIC_SPRINTHUB_API_URL=https://sprinthub-api-master.sprinthub.app
+NEXT_PUBLIC_LOGIN_USERNAME=icone
+NEXT_PUBLIC_LOGIN_PASSWORD=admin@2025
+NODE_ENV=production
+PORT=3000
+
+💡 DICA: As variáveis NEXT_PUBLIC_* são usadas no BUILD!
+        Se o deploy falhar, verifique se elas estão configuradas.
+
+==========================================
+PASSO 3: CONFIGURAR DEPLOY
+==========================================
+
+Build Settings:
+- Build Type: Dockerfile
+- Dockerfile Path: ./Dockerfile
+- Port: 3000
+
+==========================================
+PASSO 4: FAZER DEPLOY
+==========================================
+
+Clique em "Deploy" e aguarde:
+- ⏳ Build (~2-3 minutos)
+- ✅ Deploy concluído
+- 🌐 Acesse sua URL
+
+==========================================
+CREDENCIAIS DA APLICAÇÃO
+==========================================
+
+Usuário: icone
+Senha: admin@2025
+
+==========================================
+CONTEÚDO DO ZIP
+==========================================
+
+✓ Dockerfile (otimizado para produção)
+✓ .dockerignore
+✓ .env.example
+✓ package.json e package-lock.json
+✓ Configurações (next.config.js, tailwind.config.js, etc)
+✓ app/ (código principal)
+✓ components/ (UI components)
+✓ lib/ (utilitários)
+✓ public/ (assets)
+✓ DEPLOY.md (instruções completas)
+✓ README.md
+
+==========================================
+SUPORTE
+==========================================
+
+Criado com ❤️ por IDE | Negócios Digitais
+Transformando ideias em soluções digitais
+
+==========================================
+
+
